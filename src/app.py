@@ -26,7 +26,45 @@ def load_documents() -> List[str]:
     # HINT: Your implementation depends on the type of documents you are using (.txt, .pdf, etc.)
 
     # Your implementation here
+
+    print("Enter file paths or directories to load text files. Enter a blank line or 'done' to finish.")
+    while True:
+        user_input = input("File or directory path (or 'done'): ").strip()
+        if user_input == "" or user_input.lower() == "done":
+            break
+
+        path = os.path.expanduser(user_input)
+        if not os.path.exists(path):
+            print(f"Path does not exist: {path}")
+            continue
+        
+        if os.path.isdir(path):
+            # iterate .txt files in directory
+            for fname in os.listdir(path):
+                if fname.lower().endswith(".txt"):
+                    fpath = os.path.join(path, fname)
+                    try:
+                        with open(fpath, "r", encoding="utf-8") as f:
+                            results.append(f.read())
+                        print(f"Loaded: {fpath}")
+                    except Exception as e:
+                        print(f"Error reading {fpath}: {e}")
+        else:
+            # single file
+            if path.lower().endswith(".txt"):
+                try:
+                    with open(path, "r", encoding="utf-8") as f:
+                        results.append(f.read())
+                    print(f"Loaded: {path}")
+                except Exception as e:
+                    print(f"Error reading {path}: {e}")
+            else:
+                print("Only .txt files are supported by this loader. Skip.")
+
+    print(f"Total documents loaded: {len(results)}")
+
     return results
+
 
 
 class RAGAssistant:
